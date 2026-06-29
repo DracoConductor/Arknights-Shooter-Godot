@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://318i4gj2b71b"]
+
+[ext_resource type="Script" uid="uid://dq4x688xeyl32" path="res://scene/enemy.gd" id="1_f87vc"]
+[ext_resource type="Shader" uid="uid://by0ykafcn7566" path="res://scene/blink.gdshader" id="1_h08p8"]
+[ext_resource type="AudioStream" uid="uid://ba30pj36dx707" path="res://resources/audio/cowboy_explosion.wav" id="3_yvcfn"]
+[ext_resource type="AudioStream" uid="uid://cs2wqpy462c37" path="res://resources/audio/cowboy_monsterhit.wav" id="4_ulb22"]
+[ext_resource type="AudioStream" uid="uid://cghygpxub3ike" path="res://resources/audio/cowboy_monsterdie.wav" id="5_1e552"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4hbpm"]
+shader = ExtResource("1_h08p8")
+shader_parameter/blink_enabled = false
+shader_parameter/blink_speed = 12.0
+shader_parameter/hidden_ratio = 0.5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3kqh4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3kqh4"]
+resource_local_to_scene = true
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k800x"]
+resource_local_to_scene = true
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fu7v8"]
+resource_local_to_scene = true
+radius = 8.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1403258654]
+collision_layer = 4
+script = ExtResource("1_f87vc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=943674545]
+material = SubResource("ShaderMaterial_4hbpm")
+use_parent_material = true
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_3kqh4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1643057111]
+shape = SubResource("CircleShape2D_3kqh4")
+debug_color = Color(0.029547371, 0.6064388, 0.658451, 0.41960785)
+
+[node name="TouchDamageArea" type="Area2D" parent="." unique_id=1245376437]
+collision_layer = 8
+collision_mask = 18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchDamageArea" unique_id=205851600]
+shape = SubResource("CircleShape2D_k800x")
+debug_color = Color(0.63292974, 0.5258344, 0.15330693, 0.41960785)
+
+[node name="ExplosionArea" type="Area2D" parent="." unique_id=1377577398]
+collision_layer = 64
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=1165430669]
+shape = SubResource("CircleShape2D_fu7v8")
+disabled = true
+debug_color = Color(0.9743772, 0.09889684, 0.51258814, 0.41960785)
+
+[node name="AudioContainer" type="Node" parent="." unique_id=444173980]
+
+[node name="ExplodeSfxPlayer" type="AudioStreamPlayer" parent="AudioContainer" unique_id=1517585678]
+stream = ExtResource("3_yvcfn")
+
+[node name="HitSfxPlayer" type="AudioStreamPlayer" parent="AudioContainer" unique_id=40276614]
+stream = ExtResource("4_ulb22")
+
+[node name="DieSfxPlayer" type="AudioStreamPlayer" parent="AudioContainer" unique_id=37504261]
+stream = ExtResource("5_1e552")

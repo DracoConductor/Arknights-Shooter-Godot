@@ -1,0 +1,22 @@
+# Godot 4+
+.godot/
+
+# 导出/构建产物
+export/
+build/
+
+# 用户数据
+*.log
+*.tmp
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+release/
+release/
+release/
